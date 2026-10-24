@@ -3,7 +3,7 @@
 > 面向已经买了机场、但卡在「怎么配、为什么不通」的人。
 > 协议怎么选、规则怎么写、报错怎么查——**给可复制的配置片段和判断方法，不给测速数字**。
 
-内容维护：[clashvpnss.com](https://clashvpnss.com/) · 更新于 2026-07-25 · 欢迎提 Issue 纠错
+内容维护：[clashvpnss.net](https://clashvpnss.net/) · 更新于 2026-07-25 · 欢迎提 Issue 纠错
 
 ---
 
@@ -65,8 +65,8 @@
 3. **自己验证宣称**——标称专线可以用 `mtr` 查路由路径，方法见[第六节](#六自己验证的方法)。厂商写「高速稳定」这类词没有统一标准，不能作为比较依据。
 
 > 如果确认是线路或 IP 属性的问题，那属于选购范畴，本手册不做推荐。
-> 判断方法（线路类型差异、计费陷阱、跑路风险自查）见 [机场怎么选](https://clashvpnss.com/airport.html)；
-> 专线真伪的验证原理见 [IPLC 与 IEPL 是什么](https://clashvpnss.com/airport_article_4.html)。
+> 判断方法（线路类型差异、计费陷阱、跑路风险自查）见 [机场怎么选](https://clashvpnss.net/airport.html)；
+> 专线真伪的验证原理见 [IPLC 与 IEPL 是什么](https://clashvpnss.net/airport_article_4.html)。
 
 ---
 
@@ -110,11 +110,11 @@
 - **Salamander 是混淆不是加密**：安全性由 QUIC 的 TLS 层保证，它只负责改变流量外观。
 - **没有任何协议提供永久保证**。这是持续对抗的过程，选型时更该关注方案是否仍在活跃维护。
 
-> 原理详解：[协议抗封锁演进](https://clashvpnss.com/protocol_article_1.html) ·
-> [Trojan 伪装机制](https://clashvpnss.com/protocol_article_4.html) ·
-> [Hysteria 2 传输模型](https://clashvpnss.com/protocol_article_7.html) ·
-> [SS 与 VMess 对比](https://clashvpnss.com/protocol_article_9.html) ·
-> [Reality 深度剖析](https://clashvpnss.com/protocol_article_12.html)
+> 原理详解：[协议抗封锁演进](https://clashvpnss.net/protocol_article_1.html) ·
+> [Trojan 伪装机制](https://clashvpnss.net/protocol_article_4.html) ·
+> [Hysteria 2 传输模型](https://clashvpnss.net/protocol_article_7.html) ·
+> [SS 与 VMess 对比](https://clashvpnss.net/protocol_article_9.html) ·
+> [Reality 深度剖析](https://clashvpnss.net/protocol_article_12.html)
 
 ---
 
@@ -180,8 +180,8 @@ proxy-groups:
 
 **代价**：延迟基本相加（60ms 链路做成链式常见到 150ms+）、故障点翻倍（可用性是两者乘积）、带宽取最慢一跳。
 
-> 详解：[Clash 配置文件结构](https://clashvpnss.com/software_article_7.html) ·
-> [链式代理的代价](https://clashvpnss.com/software_article_6.html)
+> 详解：[Clash 配置文件结构](https://clashvpnss.net/software_article_7.html) ·
+> [链式代理的代价](https://clashvpnss.net/software_article_6.html)
 
 ---
 
@@ -262,8 +262,8 @@ dns:
 
 > ⚠️ 适用 **Mihomo（Clash Meta）内核**。原版 Clash 已停止维护，部分字段在其上无效。
 
-> 详解：[分流规则怎么配](https://clashvpnss.com/science_article_9.html) ·
-> [进阶配置问答（62 条）](https://clashvpnss.com/faq-config.html)
+> 详解：[分流规则怎么配](https://clashvpnss.net/science_article_9.html) ·
+> [进阶配置问答（62 条）](https://clashvpnss.net/faq-config.html)
 
 ---
 
@@ -304,10 +304,10 @@ dns:
 
 **怎么选**：只用浏览器，系统代理够了；发现某些程序不走代理（典型症状：浏览器能上但终端不行），再开 TUN。
 
-> 详解：[Clash 生态现状](https://clashvpnss.com/software_article_9.html) ·
-> [Shadowrocket 教程](https://clashvpnss.com/guide-shadowrocket.html) ·
-> [安卓端教程](https://clashvpnss.com/guide-android.html) ·
-> [Windows/macOS 教程](https://clashvpnss.com/guide-windows-mac.html)
+> 详解：[Clash 生态现状](https://clashvpnss.net/software_article_9.html) ·
+> [Shadowrocket 教程](https://clashvpnss.net/guide-shadowrocket.html) ·
+> [安卓端教程](https://clashvpnss.net/guide-android.html) ·
+> [Windows/macOS 教程](https://clashvpnss.net/guide-windows-mac.html)
 
 ---
 
@@ -359,8 +359,8 @@ dns:
 | 连接能建立，传输中途被中断 | **连接重置（RST）** | 流量特征被识别，需换协议而非换 IP |
 | 新 IP 用几分钟又断 | 特征问题，非 IP 问题 | 换传输层方案 |
 
-> 详解：[常见网络限制手段与应对](https://clashvpnss.com/science_article_7.html) ·
-> [连不上与报错排查问答](https://clashvpnss.com/faq-troubleshooting.html)
+> 详解：[常见网络限制手段与应对](https://clashvpnss.net/science_article_7.html) ·
+> [连不上与报错排查问答](https://clashvpnss.net/faq-troubleshooting.html)
 
 ---
 
@@ -421,9 +421,9 @@ grep Features /proc/cpuinfo | head -1
 
 选节点时，**UDP 是否支持、NAT 类型是什么，比标称速率更值得关注**。
 
-> 详解：[IPLC 与 IEPL 验证](https://clashvpnss.com/airport_article_4.html) ·
-> [加密算法怎么选](https://clashvpnss.com/software_article_8.html) ·
-> [游戏加速与 NAT](https://clashvpnss.com/guide-gaming.html)
+> 详解：[IPLC 与 IEPL 验证](https://clashvpnss.net/airport_article_4.html) ·
+> [加密算法怎么选](https://clashvpnss.net/software_article_8.html) ·
+> [游戏加速与 NAT](https://clashvpnss.net/guide-gaming.html)
 
 ---
 
@@ -445,7 +445,7 @@ grep Features /proc/cpuinfo | head -1
 | **主动探测** | 审查方记下可疑地址后自己发起连接，根据服务端反应判定是否为代理 |
 | **队头阻塞** | TCP 中前一个包丢失会阻塞后续包，UDP 系协议（QUIC）通过多路复用规避 |
 
-> 更多：[基础概念问答](https://clashvpnss.com/faq-basics.html)
+> 更多：[基础概念问答](https://clashvpnss.net/faq-basics.html)
 
 ---
 
@@ -458,19 +458,19 @@ grep Features /proc/cpuinfo | head -1
 
 ## 相关链接
 
-- 完整教程与协议解析：[clashvpnss.com](https://clashvpnss.com/)
-- 常见问题（200 条，按主题分册）：[clashvpnss.com/faq.html](https://clashvpnss.com/faq.html)
-- 进阶配置问答（62 条）：[clashvpnss.com/faq-config.html](https://clashvpnss.com/faq-config.html)
-- 连不上排查：[clashvpnss.com/faq-troubleshooting.html](https://clashvpnss.com/faq-troubleshooting.html)
-- 机场选购方法（线路类型、计费、跑路风险）：[clashvpnss.com/airport.html](https://clashvpnss.com/airport.html)
+- 完整教程与协议解析：[clashvpnss.net](https://clashvpnss.net/)
+- 常见问题（200 条，按主题分册）：[clashvpnss.com/faq.html](https://clashvpnss.net/faq.html)
+- 进阶配置问答（62 条）：[clashvpnss.com/faq-config.html](https://clashvpnss.net/faq-config.html)
+- 连不上排查：[clashvpnss.com/faq-troubleshooting.html](https://clashvpnss.net/faq-troubleshooting.html)
+- 机场选购方法（线路类型、计费、跑路风险）：[clashvpnss.com/airport.html](https://clashvpnss.net/airport.html)
 
 ## 利益披露
 
-维护本仓库的 [clashvpnss.com](https://clashvpnss.com/) 通过推广链接获得佣金，
+维护本仓库的 [clashvpnss.net](https://clashvpnss.net/) 通过推广链接获得佣金，
 因此**并非无利益立场的第三方**——这也是本手册只讲配置与验证方法、
 不提供任何「哪家更快」结论的原因。判断权在你。
 
-站点的收入来源与立场说明：[关于我们](https://clashvpnss.com/about.html)
+站点的收入来源与立场说明：[关于我们](https://clashvpnss.net/about.html)
 
 ## 免责声明
 
@@ -480,3 +480,91 @@ grep Features /proc/cpuinfo | head -1
 ## 许可
 
 内容以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布，转载请注明来源。
+
+## 新协议字段片段补充
+
+以下是单个代理条目的字段片段，名称、服务器、端口和凭据都使用待替换文字。它们不是整份配置文件；协议类型及 TLS 开关保留结构所需取值，其余占位内容需要替换为对应参数，本文没有对实际连接作验证。
+
+### AnyTLS 的认证字段与组合限制
+
+mihomo 的 AnyTLS 页给出认证密码和空闲会话管理字段。该页明确不支持 AnyTLS 与 Reality 的组合，因此不能把其他协议的相关配置段直接添进这个类型。
+
+```yaml
+name: your-anytls-name
+type: anytls
+server: example.com
+port: your-port
+password: your-password
+```
+
+页面没有写首次支持 AnyTLS 的最低内核版本。它记有从 v1.19.30 起默认不再发送 client-metadata 的行为变化，但这个数字不能当作协议首次支持版本。
+
+核对时，把认证密码与会话管理项目分开读取。上面的占位密码没有资源含义，不是可用于连接的凭据；该段也没有加入文档排除的组合，相关参考为 [mihomo 官方文档站](https://wiki.metacubex.one/)。
+
+### REALITY 参数采用 VLESS 条目的写法
+
+VLESS 的文档示例将 `reality-opts` 放在代理条目中，TLS 文档说明该项非空时启用 REALITY。这里保留服务端公钥和 short id 两个子字段，不加入没有用于此片段的其他 TLS 配置。
+
+```yaml
+name: your-vless-name
+type: vless
+server: example.com
+port: your-port
+uuid: your-uuid
+tls: true
+servername: your-server-name
+client-fingerprint: your-client-fingerprint
+reality-opts:
+  public-key: your-public-key
+  short-id: your-short-id
+```
+
+`public-key` 对应服务端私钥的公钥，`short-id` 需要对应服务端的一个 short id。公钥不能填成私钥，标识也不能凭名称自行生成；这里所有相关值都只是文字占位，不是实际凭据。
+
+截至 2026-10-23，官方页面显示 mihomo TLS 文档明确表示不考虑与 xray v26.7.11 及以上版本的兼容性，以官方页面为准。这条边界需要与配置片段一起阅读，不能把字段已经填全写成与该版本范围兼容；原文入口为 [mihomo 官方文档站](https://wiki.metacubex.one/)。
+
+### Hysteria2 的密码按所用实现核对
+
+Hysteria 2 的规范描述基于 QUIC 的 TCP、UDP 代理。mihomo 出站页采用 `hysteria2` 类型，认证用 `password`，而官方客户端配置的认证字段使用 `auth`；两套配置名称不能混写。
+
+```yaml
+name: your-hysteria2-name
+type: hysteria2
+server: example.com
+port: your-port
+password: your-password
+sni: your-server-name
+```
+
+mihomo 的协议页没有注明最低支持版本。sing-box 更新日志在 1.5.0 记录加入 Hysteria2，这是 sing-box 的版本依据，不可挪作 mihomo 的门槛。
+
+与官方程序使用 userpass 认证配合时，sing-box 需要把“用户名:密码”这个整体填入 `password`。本文不将这一实现差异删去后写成所有配置直接互换；认证及版本资料分别见 [sing-box 官方文档](https://sing-box.sagernet.org/) 和 [Hysteria 官方仓库](https://github.com/HyNetworks/hysteria)。
+
+### TUIC 的 V4 与 V5 不共用认证栏
+
+TUIC 的协议仓库提供规范，不包含官方实现。mihomo 的配置页将 V4 与 V5 分开：V4 使用 `token`，V5 使用 `uuid` 和 `password`，其中一代的认证字段不能同时填到另一代。
+
+```yaml
+name: your-tuic-name
+type: tuic
+server: example.com
+port: your-port
+uuid: your-uuid
+password: your-password
+```
+
+这个片段采用 mihomo 文档的 V5 认证字段，没有加入 V4 的 `token`。`your-uuid` 是待替换文字，不是真实标识，也不是已经通过格式检查的值。
+
+mihomo 没有在该页标出 TUIC 的最低支持版本。sing-box 的 1.4.0 更新日志写加入 TUIC，但其出站页未明示具体代际，不能据字段相似写成只支持 V5；资料入口为 [TUIC 官方仓库](https://github.com/tuic-protocol/tuic) 与 [sing-box 官方文档](https://sing-box.sagernet.org/)。
+
+## 2026-10 内核与客户端版本
+
+截至 2026-10-22，官方页面显示 mihomo 的发布记录为 v1.19.33，发布于 2026-10-21，以官方页面为准。这个内核版本与每个客户端实际携带的版本要分别核对，不能只看客户端的名称。
+
+截至 2026-10-22，官方页面显示 Clash Verge Rev 为 v2.5.8，发布日期为 2026-10-09，以官方页面为准。它自己的版本号不是 mihomo 的版本号，发布入口由 [Clash Verge Rev 官方发布页](https://github.com/clash-verge-rev/clash-verge-rev/releases) 表示。
+
+截至 2026-10-22，官方页面显示 FlClash 为 v0.9.1，以官方页面为准。[FlClash 官方发布页](https://github.com/chen08209/FlClash/releases) 对应客户端发布资料；这里不根据未显示年份的页面日期补出完整发布时间。
+
+## 更新记录
+
+- 2026-10-23 重写：追加 AnyTLS、VLESS REALITY、Hysteria2、TUIC 字段片段，以及明确版本边界和客户端记录。
