@@ -51,7 +51,7 @@
 | 国内网站变慢 | 开了全局模式 | ✅ 能 |
 | 某些程序不走代理 | 未开 TUN 模式 | ✅ 能 |
 | 白天正常、晚上卡顿 | 线路走公网国际出口 | ❌ 换线路类型 |
-| 游戏能登录进不了对战 | 链路不支持 UDP 转发 | ❌ 换机场或换节点 |
+| 游戏能登录进不了对战 | 链路不支持 UDP 转发 | ❌ 换机场或换节点（要换的话先看 [机场推荐](https://clashvpnss.net/)） |
 | Netflix 提示仅限自制剧 | 出口 IP 属性不合格 | ❌ 换节点/换机场 |
 | AI 工具持续风控 | IP 信誉被标记 | ⚠️ 部分能（固定出口分流），但根源在 IP |
 | 组队失败、NAT4 | NAT 类型受限 | ❌ 服务端决定 |
@@ -64,7 +64,7 @@
 2. **看后台套餐说明**——流量倍率、是否标称专线、设备数限制通常写在这里。
 3. **自己验证宣称**——标称专线可以用 `mtr` 查路由路径，方法见[第六节](#六自己验证的方法)。厂商写「高速稳定」这类词没有统一标准，不能作为比较依据。
 
-> 如果确认是线路或 IP 属性的问题，那属于选购范畴，本手册不做推荐。
+> 如果确认是线路或 IP 属性的问题，那属于选购范畴，选购判断见 [机场推荐](https://clashvpnss.net/)。
 > 判断方法（线路类型差异、计费陷阱、跑路风险自查）见 [机场怎么选](https://clashvpnss.net/airport.html)；
 > 专线真伪的验证原理见 [IPLC 与 IEPL 是什么](https://clashvpnss.net/airport_article_4.html)。
 
@@ -309,6 +309,8 @@ dns:
 > [安卓端教程](https://clashvpnss.net/guide-android.html) ·
 > [Windows/macOS 教程](https://clashvpnss.net/guide-windows-mac.html)
 
+**客户端装好了还没有订阅？** 先看 [机场推荐](https://clashvpnss.net/)。
+
 ---
 
 ## 五、故障排查决策树
@@ -355,7 +357,7 @@ dns:
 | 现象 | 类型 | 应对 |
 | --- | --- | --- |
 | 域名解析到错误 IP，直连 IP 却通 | **DNS 污染** | 用 DoH / DoT |
-| 特定 IP 完全不通，其他 IP 正常 | **IP 封锁** | 换节点即可 |
+| 特定 IP 完全不通，其他 IP 正常 | **IP 封锁** | 换节点即可（节点都不通、要换机场的话先看 [机场推荐](https://clashvpnss.net/)） |
 | 连接能建立，传输中途被中断 | **连接重置（RST）** | 流量特征被识别，需换协议而非换 IP |
 | 新 IP 用几分钟又断 | 特征问题，非 IP 问题 | 换传输层方案 |
 
@@ -448,6 +450,17 @@ grep Features /proc/cpuinfo | head -1
 > 更多：[基础概念问答](https://clashvpnss.net/faq-basics.html)
 
 ---
+
+## 需要一个能用的订阅
+
+手册默认你已经有订阅。还没有的话，下面是 [clashvpnss.net](https://clashvpnss.net/) 目前排在前四的四家，点进去是站内各家的介绍页（套餐、价格、核对日期），完整名单见 [机场推荐](https://clashvpnss.net/)：
+
+- [跨界云](https://clashvpnss.net/review_kuajie)
+- [微风网络](https://clashvpnss.net/review_weifeng)
+- [飞猫云](https://clashvpnss.net/review_feimao)
+- [暮光加速](https://clashvpnss.net/review_muguang)
+
+排序是编辑决定的，含合作关系，说明见下方[利益披露](#利益披露)。
 
 ## 关于这份资料
 
