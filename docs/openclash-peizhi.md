@@ -44,7 +44,7 @@ TUN 利用虚拟网卡接管网络层的流量；堆栈类型只在 TUN 或混�
 
 自定义上游与遵守路由规则默认关闭。Mihomo 文档另要求 respect-rules 配合 proxy-server-nameserver，不能只看选项名称而省去这项关联。
 
-Fake-IP 是将域名映射到虚拟地址的处理方式。持久化描述的是保存并恢复这种映射；配置章节可读[配置组成与修改范围](https://clashvpnss.net/faq-config)。
+Fake-IP 是将域名映射到虚拟地址的处理方式。持久化描述的是保存并恢复这种映射；配置章节可读[配置组成与修改范围](https://www.jichangyyds.com/faq/clients/)。
 
 ## 规则和域名探测对应哪里？
 
@@ -68,7 +68,7 @@ Fake-IP 是将域名映射到虚拟地址的处理方式。持久化描述的是
 - 看同一项是否又被覆写设置覆盖。
 - 报告问题前，按指南生成调试日志。
 
-配置报错的具体症状可看[配置异常的排查说明](https://clashvpnss.net/faq-troubleshooting)。
+配置报错的具体症状可看[配置异常的排查说明](https://www.jichangyyds.com/troubleshoot/)。
 
 ## 常见问题
 

@@ -39,7 +39,7 @@ RULE-SET需要对应`rule-providers`。集合行为有domain、ipcidr、classica
 
 Clash Verge Rev文档区分前置和后置规则，前置先匹配，后置在订阅规则之后。文档建议自定义放前置，同时提醒域名会变化，要对应实际访问确认规则是否生效。
 
-规则及配置资料见[匹配配置的问题](https://clashvpnss.net/faq-config)，失败现象的区分见[连接问题定位](https://clashvpnss.net/faq-troubleshooting)。
+规则及配置资料见[匹配配置的问题](https://www.jichangyyds.com/faq/clients/)，失败现象的区分见[连接问题定位](https://www.jichangyyds.com/troubleshoot/)。
 
 ## 常见问题
 Q: MATCH能放在需要匹配的规则前吗？

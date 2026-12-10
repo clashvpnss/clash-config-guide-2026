@@ -271,7 +271,7 @@ rules:
 #  Q: 游戏能登录但进不了对战？
 #     链路 UDP 转发或 NAT 类型的问题，属服务端能力，配置改不了。
 #
-#  更多排查：https://clashvpnss.com/faq-troubleshooting.html
-#  配置详解：https://clashvpnss.com/software_article_7.html
-#  分流规则：https://clashvpnss.com/science_article_9.html
+#  更多排查：https://www.jichangyyds.com/troubleshoot/
+#  配置详解：https://www.jichangyyds.com/blog/clash-rule-provider-mrs-yaml-text/
+#  分流规则：https://www.jichangyyds.com/blog/clash-gui-ze-mo-shi-quan-ju-mo-shi-zhi-lia/
 # =============================================================================

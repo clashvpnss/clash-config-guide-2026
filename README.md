@@ -1,13 +1,54 @@
-# Clash 配置与协议速查手册 2026
+# Clash配置 2026｜clash订阅｜Clash配置文件｜机场推荐 clash
 
-> 面向已经买了机场、但卡在「怎么配、为什么不通」的人。
-> 协议怎么选、规则怎么写、报错怎么查——**给可复制的配置片段和判断方法，不给测速数字**。
+> **Clash 配置怎么写、为什么连上了打不开网页**：直接复制 [`config.yaml`](config.yaml)，换上你的订阅链接就能用；节点全绿却打不开网页，先查系统代理和系统时间。本页讲配置、分流规则和排错，不给测速数字。
+>
+> 还没有订阅、或现在的节点不够用：看主站 [机场推荐榜](https://www.jichangyyds.com/rank/)（推荐位含合作关系）和 [订阅链接排行榜](https://www.jichangyyds.com/dingyue/)。
 
-内容维护：[clashvpnss.net](https://clashvpnss.net/) · 更新于 2026-07-25 · 欢迎提 Issue 纠错
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-m.png">
+    <img src="assets/banner.png" alt="Clash 配置 2026 · 可复制的配置片段、分流规则、报错排查 · 规则怎么排 · 策略组怎么配 · 协议对比 · 附 config.yaml 完整模板" width="100%">
+  </picture>
+</p>
+
+内容维护：[机场YYDS](https://www.jichangyyds.com/) · 更新于 2026-12-10 · 欢迎提 Issue 纠错
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
+
+<details>
+<summary>📋 目录（点开）</summary>
+
+- 🧭 [这份手册解决什么](#这份手册解决什么)
+- 🚦 [零、配置之前：先分清哪些是配置改不了的](#零配置之前先分清哪些是配置改不了的)
+- 🔌 [一、协议对比：选哪个](#一协议对比选哪个)
+- 🧱 [二、Clash 配置结构](#二clash-配置结构)
+- 🔀 [三、分流规则实战](#三分流规则实战)
+- 💻 [四、客户端选型（分平台）](#四客户端选型分平台)
+- 🩺 [五、故障排查决策树](#五故障排查决策树)
+- 🔬 [六、自己验证的方法](#六自己验证的方法)
+- 📖 [七、术语速查](#七术语速查)
+- 🔗 [订阅链接排行榜](#订阅链接排行榜)
+- 🎫 [需要一个能用的订阅](#需要一个能用的订阅)
+- ℹ️ [关于这份资料](#关于这份资料)
+- 📎 [相关链接](#相关链接)
+- 🤝 [利益披露](#利益披露)
+- ⚖️ [免责声明](#免责声明)
+- 📄 [许可](#许可)
+- 🧩 [新协议字段片段补充](#新协议字段片段补充)
+- 🆕 [2026-10 内核与客户端版本](#2026-10-内核与客户端版本)
+- 🗒️ [更新记录](#更新记录)
+
+</details>
 
 ---
 
-## 这份手册解决什么
+<a id="这份手册解决什么"></a>
+
+## 🧭 这份手册解决什么
 
 > 📄 **想直接用现成的？** → [`config.yaml`](config.yaml)：可直接使用的完整配置模板，
 > 换上你的订阅链接即可。已包含正确的规则顺序、DoH 防污染、AI 服务单独分组。
@@ -27,7 +68,9 @@
 
 ---
 
-## 零、配置之前：先分清哪些是配置改不了的
+<a id="零配置之前先分清哪些是配置改不了的"></a>
+
+## 🚦 零、配置之前：先分清哪些是配置改不了的
 
 调配置之前先花两分钟确认这件事，能省掉大量无效折腾——**很多人反复改规则、换客户端，但问题的根源在服务端，改什么都没用。**
 
@@ -51,7 +94,7 @@
 | 国内网站变慢 | 开了全局模式 | ✅ 能 |
 | 某些程序不走代理 | 未开 TUN 模式 | ✅ 能 |
 | 白天正常、晚上卡顿 | 线路走公网国际出口 | ❌ 换线路类型 |
-| 游戏能登录进不了对战 | 链路不支持 UDP 转发 | ❌ 换机场或换节点（要换的话先看 [机场推荐](https://clashvpnss.net/)） |
+| 游戏能登录进不了对战 | 链路不支持 UDP 转发 | ❌ 换机场或换节点（要换的话先看 [机场推荐](https://www.jichangyyds.com/)） |
 | Netflix 提示仅限自制剧 | 出口 IP 属性不合格 | ❌ 换节点/换机场 |
 | AI 工具持续风控 | IP 信誉被标记 | ❌ 根源在 IP，以官方支持地区为准 |
 | 组队失败、NAT4 | NAT 类型受限 | ❌ 服务端决定 |
@@ -64,13 +107,21 @@
 2. **看后台套餐说明**——流量倍率、是否标称专线、设备数限制通常写在这里。
 3. **自己验证宣称**——标称专线可以用 `mtr` 查路由路径，方法见[第六节](#六自己验证的方法)。厂商写「高速稳定」这类词没有统一标准，不能作为比较依据。
 
-> 如果确认是线路或 IP 属性的问题，那属于选购范畴，选购判断见 [机场推荐](https://clashvpnss.net/)。
-> 判断方法（线路类型差异、计费陷阱、跑路风险自查）见 [机场怎么选](https://clashvpnss.net/airport.html)；
-> 专线真伪的验证原理见 [IPLC 与 IEPL 是什么](https://clashvpnss.net/airport_article_4.html)。
+> 如果确认是线路或 IP 属性的问题，那属于选购范畴，选购判断见 [机场推荐](https://www.jichangyyds.com/)。
+> 判断方法（线路类型差异、计费陷阱、跑路风险自查）见 [机场怎么选](https://www.jichangyyds.com/faq/getting-started/)；
+> 专线真伪的验证原理见 [IPLC 与 IEPL 是什么](https://www.jichangyyds.com/blog/iplc-iepl-zhongzhuan-zhilian/)。
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
 
 ---
 
-## 一、协议对比：选哪个
+<a id="一协议对比选哪个"></a>
+
+## 🔌 一、协议对比：选哪个
 
 ### 总表
 
@@ -112,13 +163,21 @@
 
 > 原理详解：[协议抗封锁演进](https://clashvpnss.net/protocol_article_1.html) ·
 > [Trojan 伪装机制](https://clashvpnss.net/protocol_article_4.html) ·
-> [Hysteria 2 传输模型](https://clashvpnss.net/protocol_article_7.html) ·
+> [Hysteria 2 传输模型](https://www.jichangyyds.com/topics/sing-box/) ·
 > [SS 与 VMess 对比](https://clashvpnss.net/protocol_article_9.html) ·
 > [Reality 深度剖析](https://clashvpnss.net/protocol_article_12.html)
 
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
+
 ---
 
-## 二、Clash 配置结构
+<a id="二clash-配置结构"></a>
+
+## 🧱 二、Clash 配置结构
 
 一份配置由这几块组成，**手动要改的一般只有 `proxy-groups` 和 `rules`**（`proxies` 通常由订阅自动填充）：
 
@@ -180,12 +239,20 @@ proxy-groups:
 
 **代价**：延迟基本相加（60ms 链路做成链式常见到 150ms+）、故障点翻倍（可用性是两者乘积）、带宽取最慢一跳。
 
-> 详解：[Clash 配置文件结构](https://clashvpnss.net/software_article_7.html) ·
+> 详解：[Clash 配置文件结构](https://www.jichangyyds.com/blog/clash-rule-provider-mrs-yaml-text/) ·
 > [链式代理的代价](https://clashvpnss.net/software_article_6.html)
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
 
 ---
 
-## 三、分流规则实战
+<a id="三分流规则实战"></a>
+
+## 🔀 三、分流规则实战
 
 ### 完整模板（注意顺序）
 
@@ -262,12 +329,20 @@ dns:
 
 > ⚠️ 适用 **Mihomo（Clash Meta）内核**。原版 Clash 已停止维护，部分字段在其上无效。
 
-> 详解：[分流规则怎么配](https://clashvpnss.net/science_article_9.html) ·
-> [进阶配置问答（62 条）](https://clashvpnss.net/faq-config.html)
+> 详解：[分流规则怎么配](https://www.jichangyyds.com/blog/clash-gui-ze-mo-shi-quan-ju-mo-shi-zhi-lia/) ·
+> [进阶配置问答](https://www.jichangyyds.com/faq/clients/)
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
 
 ---
 
-## 四、客户端选型（分平台）
+<a id="四客户端选型分平台"></a>
+
+## 💻 四、客户端选型（分平台）
 
 ### 内核现状
 
@@ -304,16 +379,24 @@ dns:
 
 **怎么选**：只用浏览器，系统代理够了；发现某些程序不走代理（典型症状：浏览器能上但终端不行），再开 TUN。
 
-> 详解：[Clash 生态现状](https://clashvpnss.net/software_article_9.html) ·
-> [Shadowrocket 教程](https://clashvpnss.net/guide-shadowrocket.html) ·
-> [安卓端教程](https://clashvpnss.net/guide-android.html) ·
-> [Windows/macOS 教程](https://clashvpnss.net/guide-windows-mac.html)
+> 详解：[Clash 生态现状](https://www.jichangyyds.com/blog/clash-meta-yu-mihomo-nei-he-shi-shen-me/) ·
+> [Shadowrocket 教程](https://www.jichangyyds.com/blog/xiao-huo-jian-dao-ru-ding-yue-yu-xuan-jie/) ·
+> [安卓端教程](https://www.jichangyyds.com/guides/) ·
+> [Windows/macOS 教程](https://www.jichangyyds.com/guides/)
 
-**客户端装好了还没有订阅？** 先看 [机场推荐](https://clashvpnss.net/)。
+**客户端装好了还没有订阅？** 先看 [机场推荐](https://www.jichangyyds.com/)。
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
 
 ---
 
-## 五、故障排查决策树
+<a id="五故障排查决策树"></a>
+
+## 🩺 五、故障排查决策树
 
 ### 「显示已连接，但打不开网页」
 
@@ -357,16 +440,24 @@ dns:
 | 现象 | 类型 | 应对 |
 | --- | --- | --- |
 | 域名解析到错误 IP，直连 IP 却通 | **DNS 污染** | 用 DoH / DoT |
-| 特定 IP 完全不通，其他 IP 正常 | **IP 封锁** | 换节点即可（节点都不通、要换机场的话先看 [机场推荐](https://clashvpnss.net/)） |
+| 特定 IP 完全不通，其他 IP 正常 | **IP 封锁** | 换节点即可（节点都不通、要换机场的话先看 [机场推荐](https://www.jichangyyds.com/)） |
 | 连接能建立，传输中途被中断 | **连接重置（RST）** | 流量特征被识别，需换协议而非换 IP |
 | 新 IP 用几分钟又断 | 特征问题，非 IP 问题 | 换传输层方案 |
 
 > 详解：[常见网络限制手段与应对](https://clashvpnss.net/science_article_7.html) ·
-> [连不上与报错排查问答](https://clashvpnss.net/faq-troubleshooting.html)
+> [连不上与报错排查问答](https://www.jichangyyds.com/troubleshoot/)
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
 
 ---
 
-## 六、自己验证的方法
+<a id="六自己验证的方法"></a>
+
+## 🔬 六、自己验证的方法
 
 比起相信宣传，这几件事你可以自己查。
 
@@ -423,13 +514,24 @@ grep Features /proc/cpuinfo | head -1
 
 选节点时，**UDP 是否支持、NAT 类型是什么，比标称速率更值得关注**。
 
-> 详解：[IPLC 与 IEPL 验证](https://clashvpnss.net/airport_article_4.html) ·
+> 详解：[IPLC 与 IEPL 验证](https://www.jichangyyds.com/blog/iplc-iepl-zhongzhuan-zhilian/) ·
 > [加密算法怎么选](https://clashvpnss.net/software_article_8.html) ·
-> [游戏加速与 NAT](https://clashvpnss.net/guide-gaming.html)
+> [游戏加速与 NAT](https://www.jichangyyds.com/blog/v2rayn-daili-youxi/)
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
 
 ---
 
-## 七、术语速查
+<a id="七术语速查"></a>
+
+## 📖 七、术语速查
+
+<details>
+<summary>展开：术语表</summary>
 
 | 术语 | 含义 |
 | --- | --- |
@@ -447,11 +549,21 @@ grep Features /proc/cpuinfo | head -1
 | **主动探测** | 审查方记下可疑地址后自己发起连接，根据服务端反应判定是否为代理 |
 | **队头阻塞** | TCP 中前一个包丢失会阻塞后续包，UDP 系协议（QUIC）通过多路复用规避 |
 
-> 更多：[基础概念问答](https://clashvpnss.net/faq-basics.html)
+</details>
+
+> 更多：[基础概念问答](https://www.jichangyyds.com/faq/basics/)
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
 
 ---
 
-## 订阅链接排行榜
+<a id="订阅链接排行榜"></a>
+
+## 🔗 订阅链接排行榜
 
 排序是编辑决定的，含合作关系，不是按价格、速度或打分算出来的；本页没有测速，也没有评分。
 
@@ -464,6 +576,9 @@ grep Features /proc/cpuinfo | head -1
 站长主推 · 提供订阅链接 · 只有季付和年付，没有月付 · 基础、优质、精品三档专线
 
 订阅链接：提供（用户后台有「订阅中心」，2026-11-12 确认）。主域 2022 年 11 月注册。
+
+<details>
+<summary>展开：WgetCloud 套餐价格与说明</summary>
 
 | 套餐 / 价格 |
 | --- |
@@ -481,11 +596,16 @@ grep Features /proc/cpuinfo | head -1
 
 > 季付、年付实付价，2026-11-12 用户后台确认，以官网下单页为准。
 
+</details>
+
 ### 2. 灯塔 CLOUD
 
 提供订阅链接 · 高级线路，主打稳定与专线（三线 IEPL）· 季付三档
 
 订阅链接：提供（2026-10-15 确认）。
+
+<details>
+<summary>展开：灯塔 CLOUD 套餐价格与说明</summary>
 
 | 套餐 / 价格 |
 | --- |
@@ -499,11 +619,16 @@ grep Features /proc/cpuinfo | head -1
 
 > 2026-10-15，季付，以官网为准。
 
+</details>
+
 ### 3. 拼好连
 
 提供订阅链接 · 平价入门，预算有限先试 · 月付四档
 
 订阅链接：提供（2026-10-15 确认）；落地页只写了支持第三方客户端导入，没有点名软件。
+
+<details>
+<summary>展开：拼好连 套餐价格与说明</summary>
 
 | 套餐 / 价格 |
 | --- |
@@ -520,11 +645,16 @@ grep Features /proc/cpuinfo | head -1
 
 > 价格取自站内 2026-10-24 记录，以官网下单页为准。
 
+</details>
+
 ### 4. 跨界云
 
 提供订阅链接 · 支持第三方客户端，也有官方客户端 · 月付四档
 
 订阅链接：提供（2026-10-19 站长确认）；支持第三方客户端，订阅链接向商家领取。
+
+<details>
+<summary>展开：跨界云 套餐价格与说明</summary>
 
 | 套餐 / 价格 |
 | --- |
@@ -539,54 +669,79 @@ grep Features /proc/cpuinfo | head -1
 
 > 价格取自站内 2026-12-02 记录，以官网下单页为准。
 
-## 需要一个能用的订阅
+</details>
 
-手册默认你已经有订阅。还没有的话，下面是 [clashvpnss.net](https://clashvpnss.net/) 目前排在前四的四家，点进去是站内各家的介绍页（套餐、价格、核对日期），完整名单见 [机场推荐](https://clashvpnss.net/)：
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
 
-- [跨界云](https://clashvpnss.net/review_kuajie)
-- [微风网络](https://clashvpnss.net/review_weifeng)
-- [飞猫云](https://clashvpnss.net/review_feimao)
-- [暮光加速](https://clashvpnss.net/review_muguang)
+<a id="需要一个能用的订阅"></a>
+
+## 🎫 需要一个能用的订阅
+
+手册默认你已经有订阅。还没有的话，下面是 [机场YYDS 机场排行榜](https://www.jichangyyds.com/rank/) 目前排在前四的四家（编辑推荐位，含合作关系），点进去是主站各家的品牌页（套餐、价格、核对日期），完整名单见 [机场推荐](https://www.jichangyyds.com/)：
+
+- [跨界云](https://www.jichangyyds.com/brands/kuajieyun/)
+- [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/)
+- [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
+- [暮光加速](https://www.jichangyyds.com/brands/muguang/)
 
 排序是编辑决定的，含合作关系，说明见下方[利益披露](#利益披露)。
 
-## 关于这份资料
+<a id="关于这份资料"></a>
+
+## ℹ️ 关于这份资料
 
 - **不提供实测数据。** 这里没有延迟、带宽、丢包率的测试数值，也没有测速截图——那类结果依赖测试地点、时段、本地链路，别人测出来的数字对你没有参考意义。
 - **给方法而不是结论。** 线路类型用 `mtr` 自验、硬件加速用 `/proc/cpuinfo` 自查、晚高峰自己在 20:00–24:00 测。
 - **配置片段均可直接使用**，但请按自己的订阅和需求调整节点名称与域名列表。
 - 技术在持续演进，**没有任何配置或协议是永久有效的**。发现错误或有补充，欢迎提 Issue 或 PR。
 
-## 相关链接
+<a id="相关链接"></a>
 
-- 完整教程与协议解析：[clashvpnss.net](https://clashvpnss.net/)
-- 常见问题（200 条，按主题分册）：[clashvpnss.com/faq.html](https://clashvpnss.net/faq.html)
-- 进阶配置问答（62 条）：[clashvpnss.com/faq-config.html](https://clashvpnss.net/faq-config.html)
-- 连不上排查：[clashvpnss.com/faq-troubleshooting.html](https://clashvpnss.net/faq-troubleshooting.html)
-- 机场选购方法（线路类型、计费、跑路风险）：[clashvpnss.com/airport.html](https://clashvpnss.net/airport.html)
+## 📎 相关链接
 
-## 利益披露
+- 完整教程与排错：[机场YYDS](https://www.jichangyyds.com/)
+- 按主题分类的问答：[常见问题](https://www.jichangyyds.com/faq/)
+- 客户端导入与配置：[进阶配置问答](https://www.jichangyyds.com/faq/clients/)
+- 连不上排查：[连不上与报错排查](https://www.jichangyyds.com/troubleshoot/)
+- 机场选购方法：[新手入门问答](https://www.jichangyyds.com/faq/getting-started/)
 
-维护本仓库的 [clashvpnss.net](https://clashvpnss.net/) 通过推广链接获得佣金，
+<a id="利益披露"></a>
+
+## 🤝 利益披露
+
+维护本仓库的 [机场YYDS](https://www.jichangyyds.com/) 通过推广链接获得佣金，
 因此**并非无利益立场的第三方**——这也是本手册只讲配置与验证方法、
 不提供任何「哪家更快」结论的原因。判断权在你。
 
-站点的收入来源与立场说明：[关于我们](https://clashvpnss.net/about.html)
+站点的收入来源与立场说明：[关于本站](https://www.jichangyyds.com/about/)
 
-## 免责声明
+<a id="免责声明"></a>
+
+## ⚖️ 免责声明
 
 本仓库为技术资料整理，不提供任何代理或网络服务，也不销售订阅。
 内容仅供网络技术学习与研究，请遵守你所在国家和地区的法律法规。
 
-## 许可
+<a id="许可"></a>
+
+## 📄 许可
 
 内容以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 发布，转载请注明来源。
 
-## 新协议字段片段补充
+<a id="新协议字段片段补充"></a>
+
+## 🧩 新协议字段片段补充
 
 以下是单个代理条目的字段片段，名称、服务器、端口和凭据都使用待替换文字。它们不是整份配置文件；协议类型及 TLS 开关保留结构所需取值，其余占位内容需要替换为对应参数，本文没有对实际连接作验证。
 
 ### AnyTLS 的认证字段与组合限制
+
+<details>
+<summary>展开：字段片段与说明</summary>
 
 mihomo 的 AnyTLS 页给出认证密码和空闲会话管理字段。该页明确不支持 AnyTLS 与 Reality 的组合，因此不能把其他协议的相关配置段直接添进这个类型。
 
@@ -602,7 +757,12 @@ password: your-password
 
 核对时，把认证密码与会话管理项目分开读取。上面的占位密码没有资源含义，不是可用于连接的凭据；该段也没有加入文档排除的组合，相关参考为 [mihomo 官方文档站](https://wiki.metacubex.one/)。
 
+</details>
+
 ### REALITY 参数采用 VLESS 条目的写法
+
+<details>
+<summary>展开：字段片段与说明</summary>
 
 VLESS 的文档示例将 `reality-opts` 放在代理条目中，TLS 文档说明该项非空时启用 REALITY。这里保留服务端公钥和 short id 两个子字段，不加入没有用于此片段的其他 TLS 配置。
 
@@ -624,7 +784,12 @@ reality-opts:
 
 截至 2026-10-23，官方页面显示 mihomo TLS 文档明确表示不考虑与 xray v26.7.11 及以上版本的兼容性，以官方页面为准。这条边界需要与配置片段一起阅读，不能把字段已经填全写成与该版本范围兼容；原文入口为 [mihomo 官方文档站](https://wiki.metacubex.one/)。
 
+</details>
+
 ### Hysteria2 的密码按所用实现核对
+
+<details>
+<summary>展开：字段片段与说明</summary>
 
 Hysteria 2 的规范描述基于 QUIC 的 TCP、UDP 代理。mihomo 出站页采用 `hysteria2` 类型，认证用 `password`，而官方客户端配置的认证字段使用 `auth`；两套配置名称不能混写。
 
@@ -641,7 +806,12 @@ mihomo 的协议页没有注明最低支持版本。sing-box 更新日志在 1.5
 
 与官方程序使用 userpass 认证配合时，sing-box 需要把“用户名:密码”这个整体填入 `password`。本文不将这一实现差异删去后写成所有配置直接互换；认证及版本资料分别见 [sing-box 官方文档](https://sing-box.sagernet.org/) 和 [Hysteria 官方仓库](https://github.com/HyNetworks/hysteria)。
 
+</details>
+
 ### TUIC 的 V4 与 V5 不共用认证栏
+
+<details>
+<summary>展开：字段片段与说明</summary>
 
 TUIC 的协议仓库提供规范，不包含官方实现。mihomo 的配置页将 V4 与 V5 分开：V4 使用 `token`，V5 使用 `uuid` 和 `password`，其中一代的认证字段不能同时填到另一代。
 
@@ -658,7 +828,17 @@ password: your-password
 
 mihomo 没有在该页标出 TUIC 的最低支持版本。sing-box 的 1.4.0 更新日志写加入 TUIC，但其出站页未明示具体代际，不能据字段相似写成只支持 V5；资料入口为 [TUIC 官方仓库](https://github.com/tuic-protocol/tuic) 与 [sing-box 官方文档](https://sing-box.sagernet.org/)。
 
-## 2026-10 内核与客户端版本
+</details>
+
+> **🧩 配好了还缺节点？**
+>
+> <a href="https://www.jichangyyds.com/rank/"><img src="assets/btn-rank.png" width="230" alt="看机场推荐榜"></a> <a href="https://www.jichangyyds.com/dingyue/"><img src="assets/btn-dingyue.png" width="230" alt="看订阅链接排行榜"></a>
+>
+> 推荐位前三（含合作关系）：[跨界云](https://www.jichangyyds.com/brands/kuajieyun/) · [微风网络](https://www.jichangyyds.com/brands/weifengwangluo/) · [飞猫云](https://www.jichangyyds.com/brands/feimaoyun/)
+
+<a id="2026-10-内核与客户端版本"></a>
+
+## 🆕 2026-10 内核与客户端版本
 
 截至 2026-10-22，官方页面显示 mihomo 的发布记录为 v1.19.33，发布于 2026-10-21，以官方页面为准。这个内核版本与每个客户端实际携带的版本要分别核对，不能只看客户端的名称。
 
@@ -666,6 +846,8 @@ mihomo 没有在该页标出 TUIC 的最低支持版本。sing-box 的 1.4.0 更
 
 截至 2026-10-22，官方页面显示 FlClash 为 v0.9.1，以官方页面为准。[FlClash 官方发布页](https://github.com/chen08209/FlClash/releases) 对应客户端发布资料；这里不根据未显示年份的页面日期补出完整发布时间。
 
-## 更新记录
+<a id="更新记录"></a>
+
+## 🗒️ 更新记录
 
 - 2026-10-23 重写：追加 AnyTLS、VLESS REALITY、Hysteria2、TUIC 字段片段，以及明确版本边界和客户端记录。
