@@ -222,6 +222,8 @@ proxy-groups:
 
 > ⚠️ **`url-test` 会周期性切换出口 IP。** 如果你在用 AI 工具或其他已登录的账号服务，IP 频繁跳变容易触发风控甚至验证。这类流量应单独指向 `fallback` 或固定 `select` 分组。
 
+四种类型的字段和写法见 [Clash 策略组怎么配](docs/proxy-groups-peizhi.md)。
+
 ### 链式代理（relay）
 
 ```yaml
@@ -850,4 +852,5 @@ mihomo 没有在该页标出 TUIC 的最低支持版本。sing-box 的 1.4.0 更
 
 ## 🗒️ 更新记录
 
+- 2026-12-13 新增 [策略组配置说明](docs/proxy-groups-peizhi.md)：select、url-test、fallback、load-balance 的区别与常用字段。
 - 2026-10-23 重写：追加 AnyTLS、VLESS REALITY、Hysteria2、TUIC 字段片段，以及明确版本边界和客户端记录。
